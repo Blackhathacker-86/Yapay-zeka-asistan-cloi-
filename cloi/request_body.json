@@ -1,0 +1,10 @@
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 4000,
+  "fallbacks": "default",
+  "output_config": { "effort": "low" },
+  "system": "<<cloi/system_prompt.txt dosyasinin icerigi>>",
+  "messages": [
+    { "role": "user", "content": "<<Su an: TARIH / Gecmis: ... / Kullanici: SOYLENEN>>" }
+  ]
+}
