@@ -1,0 +1,46 @@
+name: Kese iOS build
+
+on:
+  push:
+    paths:
+      - "Kese/**"
+      - ".github/workflows/kese-ios-build.yml"
+  pull_request:
+    paths:
+      - "Kese/**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build (iOS Simulator)
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Build
+        run: |
+          set +e
+          xcodebuild \
+            -project Kese/Kese.xcodeproj \
+            -target Kese \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build > build.log 2>&1
+          status=$?
+          # Turn compiler errors into annotations so they show up on the commit.
+          grep -E '^/.+:[0-9]+:[0-9]+: error: ' build.log | sort -u > errors.txt
+          head -40 errors.txt | while IFS= read -r line; do
+            file=$(printf '%s' "$line" | cut -d: -f1)
+            ln=$(printf '%s' "$line" | cut -d: -f2)
+            col=$(printf '%s' "$line" | cut -d: -f3)
+            msg=$(printf '%s' "$line" | cut -d: -f5- | sed 's/^ //')
+            echo "::error file=${file#"$GITHUB_WORKSPACE"/},line=${ln},col=${col}::${msg}"
+          done
+          echo "Errors: $(wc -l < errors.txt)"
+          tail -40 build.log
+          exit $status

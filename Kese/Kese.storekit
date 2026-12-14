@@ -1,0 +1,149 @@
+{
+  "identifier" : "6C1E2A40",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "899.99",
+      "familyShareable" : false,
+      "internalID" : "6740000101",
+      "localizations" : [
+        {
+          "description" : "Kese Pro'nun tüm özellikleri, tek seferlik ödemeyle.",
+          "displayName" : "Kese Pro Ömür Boyu",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "kese.pro.lifetime",
+      "referenceName" : "Kese Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "tr_TR",
+    "_storefront" : "TUR"
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21600001",
+      "localizations" : [
+
+      ],
+      "name" : "Kese",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "999.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6740000201",
+          "introductoryOffer" : {
+            "internalID" : "6740000202",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Pro'nun tamamı ve portföy takibi.",
+              "displayName" : "Kese Premium Yıllık",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "kese.premium.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Kese Premium Yearly",
+          "subscriptionGroupID" : "21600001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "129.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6740000203",
+          "localizations" : [
+            {
+              "description" : "Pro'nun tamamı ve portföy takibi.",
+              "displayName" : "Kese Premium Aylık",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "kese.premium.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Kese Premium Monthly",
+          "subscriptionGroupID" : "21600001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "499.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6740000301",
+          "introductoryOffer" : {
+            "internalID" : "6740000302",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Taksit, bütçe, öngörü ve yıllık rapor.",
+              "displayName" : "Kese Pro Yıllık",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "kese.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Kese Pro Yearly",
+          "subscriptionGroupID" : "21600001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "69.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6740000303",
+          "localizations" : [
+            {
+              "description" : "Taksit, bütçe, öngörü ve yıllık rapor.",
+              "displayName" : "Kese Pro Aylık",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "kese.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Kese Pro Monthly",
+          "subscriptionGroupID" : "21600001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

@@ -61,3 +61,7 @@ Beklenen çıktı:
 
 1. `cloi/system_prompt.txt` dosyasındaki **EYLEMLER** listesine yeni bir eylem adı ekle (ör. `"muzik_cal"`).
 2. Kestirmede, E bölümüne `[eylem] = muzik_cal` için yeni bir *Eğer* bloğu ekle ve içine istediğin Kestirmeler eylemini koy.
+
+## Bu depodaki diğer proje: Kese
+
+👉 **[Kese/](Kese/README.md)**: SwiftUI ile yazılmış gelir-gider takip uygulaması (iOS 17+). Hızlı ekleme, Siri, bütçeler, sabit ödemeler, taksitler, meydan okumalar, yıllık rapor, portföy ve StoreKit 2 ile Pro/Premium.
