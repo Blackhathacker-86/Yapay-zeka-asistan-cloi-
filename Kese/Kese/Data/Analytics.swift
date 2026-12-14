@@ -28,7 +28,7 @@ extension Array where Element == Record {
                 id: key,
                 name: category?.name ?? "Kategorisiz",
                 icon: category?.icon ?? "questionmark.circle.fill",
-                color: category.map { Color(hex: $0.colorHex) } ?? .gray,
+                colorHex: category?.colorHex ?? "#8E8E93",
                 total: records.total,
                 budget: category?.monthlyBudget ?? 0,
                 count: records.count
@@ -42,10 +42,12 @@ struct CategorySlice: Identifiable {
     let id: String
     let name: String
     let icon: String
-    let color: Color
+    let colorHex: String
     let total: Double
     let budget: Double
     let count: Int
+
+    var color: Color { Color(hex: colorHex) }
 }
 
 // MARK: - Insights

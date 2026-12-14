@@ -1,3 +1,4 @@
+import Combine
 import SwiftData
 import SwiftUI
 
@@ -8,6 +9,8 @@ struct RootView: View {
     @AppStorage(SettingsKey.faceIDEnabled) private var faceIDEnabled = false
     @State private var lock = BiometricLock()
     @State private var didBootstrap = false
+    /// A widget link that arrived while the app was locked; opened after unlock.
+    @State private var pendingURL: URL?
 
     var body: some View {
         @Bindable var router = router
@@ -49,15 +52,38 @@ struct RootView: View {
             NotificationService.shared.configure()
             NotificationService.shared.reschedule()
             if faceIDEnabled { lock.authenticate() } else { lock.isLocked = false }
+            WidgetSync.refresh(context: context)
+        }
+        .onOpenURL { url in
+            if faceIDEnabled && lock.isLocked {
+                pendingURL = url
+            } else {
+                router.handle(url)
+            }
+        }
+        .onChange(of: lock.isLocked) { _, locked in
+            guard !locked, let url = pendingURL else { return }
+            pendingURL = nil
+            router.handle(url)
+        }
+        // Every save (sheet, swipe-delete, restore, Siri) refreshes the widget snapshot.
+        .onReceive(
+            NotificationCenter.default.publisher(for: ModelContext.didSave)
+                .debounce(for: .milliseconds(400), scheduler: RunLoop.main)
+        ) { _ in
+            WidgetSync.refresh(context: context)
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background:
                 lock.didEnterBackground()
+                WidgetSync.refresh(context: context)
             case .active:
                 lock.didBecomeActive(lockEnabled: faceIDEnabled)
                 if faceIDEnabled && lock.isLocked { lock.authenticate() }
-                RecurringEngine.run(context: context)
+                if RecurringEngine.run(context: context) > 0 {
+                    WidgetSync.refresh(context: context)
+                }
             default:
                 break
             }

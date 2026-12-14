@@ -6,9 +6,42 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4B10000000000000000000CA /* KeseWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4B10000000000000000000C1 /* KeseWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4B10000000000000000000CB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4B10000000000000000000A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4B10000000000000000000C4;
+			remoteInfo = KeseWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4B10000000000000000000C9 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4B10000000000000000000CA /* KeseWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		4B10000000000000000000A1 /* Kese.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kese.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4B10000000000000000000B0 /* Kese.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Kese.storekit; sourceTree = "<group>"; };
+		4B10000000000000000000B1 /* Kese-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Kese-Info.plist"; sourceTree = "<group>"; };
+		4B10000000000000000000B2 /* KeseWidget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "KeseWidget-Info.plist"; sourceTree = "<group>"; };
+		4B10000000000000000000B3 /* Kese.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Kese.entitlements; sourceTree = "<group>"; };
+		4B10000000000000000000B4 /* KeseWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeseWidgetExtension.entitlements; sourceTree = "<group>"; };
+		4B10000000000000000000C1 /* KeseWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KeseWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -17,10 +50,27 @@
 			path = Kese;
 			sourceTree = "<group>";
 		};
+		4B10000000000000000000C2 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		4B10000000000000000000C3 /* KeseWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = KeseWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		4B10000000000000000000A3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B10000000000000000000C6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -34,7 +84,13 @@
 			isa = PBXGroup;
 			children = (
 				4B10000000000000000000A2 /* Kese */,
+				4B10000000000000000000C2 /* Shared */,
+				4B10000000000000000000C3 /* KeseWidget */,
 				4B10000000000000000000B0 /* Kese.storekit */,
+				4B10000000000000000000B1 /* Kese-Info.plist */,
+				4B10000000000000000000B3 /* Kese.entitlements */,
+				4B10000000000000000000B2 /* KeseWidget-Info.plist */,
+				4B10000000000000000000B4 /* KeseWidgetExtension.entitlements */,
 				4B10000000000000000000A5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +99,7 @@
 			isa = PBXGroup;
 			children = (
 				4B10000000000000000000A1 /* Kese.app */,
+				4B10000000000000000000C1 /* KeseWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -57,13 +114,16 @@
 				4B10000000000000000000A7 /* Sources */,
 				4B10000000000000000000A3 /* Frameworks */,
 				4B10000000000000000000A8 /* Resources */,
+				4B10000000000000000000C9 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				4B10000000000000000000CC /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				4B10000000000000000000A2 /* Kese */,
+				4B10000000000000000000C2 /* Shared */,
 			);
 			name = Kese;
 			packageProductDependencies = (
@@ -71,6 +131,29 @@
 			productName = Kese;
 			productReference = 4B10000000000000000000A1 /* Kese.app */;
 			productType = "com.apple.product-type.application";
+		};
+		4B10000000000000000000C4 /* KeseWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4B10000000000000000000C8 /* Build configuration list for PBXNativeTarget "KeseWidgetExtension" */;
+			buildPhases = (
+				4B10000000000000000000C5 /* Sources */,
+				4B10000000000000000000C6 /* Frameworks */,
+				4B10000000000000000000C7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4B10000000000000000000C3 /* KeseWidget */,
+				4B10000000000000000000C2 /* Shared */,
+			);
+			name = KeseWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = KeseWidgetExtension;
+			productReference = 4B10000000000000000000C1 /* KeseWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -83,6 +166,9 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					4B10000000000000000000A6 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					4B10000000000000000000C4 = {
 						CreatedOnToolsVersion = 16.0;
 					};
 				};
@@ -102,12 +188,20 @@
 			projectRoot = "";
 			targets = (
 				4B10000000000000000000A6 /* Kese */,
+				4B10000000000000000000C4 /* KeseWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		4B10000000000000000000A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B10000000000000000000C7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -124,13 +218,30 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4B10000000000000000000C5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4B10000000000000000000CC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4B10000000000000000000C4 /* KeseWidgetExtension */;
+			targetProxy = 4B10000000000000000000CB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		4B10000000000000000000AC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID_BASE = com.example.kese;
+				APP_GROUP_ID = "group.$(APP_BUNDLE_ID_BASE)";
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -166,6 +277,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID_BASE = com.example.kese;
+				APP_GROUP_ID = "group.$(APP_BUNDLE_ID_BASE)";
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -195,10 +308,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Kese.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Kese-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Kese;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Kese, harcamalarını gizli tutmak için uygulamayı Face ID ile kilitler.";
@@ -211,7 +326,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.kese;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID_BASE)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -227,10 +342,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Kese.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Kese-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Kese;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Kese, harcamalarını gizli tutmak için uygulamayı Face ID ile kilitler.";
@@ -243,8 +360,70 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.kese;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID_BASE)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		4B10000000000000000000CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = KeseWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "KeseWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Kese;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID_BASE).widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4B10000000000000000000CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = KeseWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "KeseWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Kese;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID_BASE).widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -271,6 +450,15 @@
 			buildConfigurations = (
 				4B10000000000000000000AE /* Debug */,
 				4B10000000000000000000AF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4B10000000000000000000C8 /* Build configuration list for PBXNativeTarget "KeseWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4B10000000000000000000CD /* Debug */,
+				4B10000000000000000000CE /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

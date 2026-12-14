@@ -44,3 +44,27 @@ jobs:
           echo "Errors: $(wc -l < errors.txt)"
           tail -40 build.log
           exit $status
+
+      - name: Check the widget is embedded
+        run: |
+          app=$(find Kese/build -type d -name Kese.app -path '*iphonesimulator*' | head -1)
+          appex="$app/PlugIns/KeseWidgetExtension.appex"
+          if [ ! -d "$appex" ]; then
+            echo "::error::KeseWidgetExtension.appex is not inside Kese.app/PlugIns"
+            ls -la "$app" "$app/PlugIns" 2>&1 | head -40
+            exit 1
+          fi
+          read_key() { /usr/libexec/PlistBuddy -c "Print :$2" "$1/Info.plist" 2>/dev/null; }
+          app_id=$(read_key "$app" CFBundleIdentifier)
+          app_group=$(read_key "$app" KeseAppGroup)
+          scheme=$(read_key "$app" CFBundleURLTypes:0:CFBundleURLSchemes:0)
+          ext_id=$(read_key "$appex" CFBundleIdentifier)
+          ext_group=$(read_key "$appex" KeseAppGroup)
+          ext_point=$(read_key "$appex" NSExtension:NSExtensionPointIdentifier)
+          summary="app=$app_id group=$app_group scheme=$scheme | widget=$ext_id group=$ext_group point=$ext_point"
+          echo "::notice title=Widget embedded::$summary"
+          case "$summary" in *'$('*) echo "::error::Unexpanded build setting in Info.plist: $summary"; exit 1;; esac
+          [ "$app_group" = "$ext_group" ] || { echo "::error::App and widget App Groups differ"; exit 1; }
+          [ "$scheme" = "kese" ] || { echo "::error::kese:// URL scheme missing"; exit 1; }
+          [ "$ext_point" = "com.apple.widgetkit-extension" ] || { echo "::error::Wrong extension point"; exit 1; }
+          case "$ext_id" in "$app_id".*) ;; *) echo "::error::Widget bundle id is not prefixed by the app's"; exit 1;; esac

@@ -140,6 +140,9 @@ struct AddEntryView: View {
                 Button("Sil", role: .destructive, action: deleteRecord)
             }
             .onAppear {
+                if category == nil, let name = request.categoryName {
+                    category = categories.first(where: { $0.name == name })
+                }
                 if let prefill = request.prefill, !prefill.isEmpty {
                     applyQuickText(prefill)
                 } else if !isEditing {

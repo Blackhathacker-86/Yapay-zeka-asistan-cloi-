@@ -35,6 +35,7 @@ struct QuickAddExpenseIntent: AppIntent {
         context.insert(record)
         try? context.save()
         NotificationService.shared.checkBudgets(after: record, context: context)
+        WidgetSync.refresh(context: context)
 
         let label = parsed.kind == .income ? "gelir" : (category?.name ?? "harcama")
         return .result(dialog: IntentDialog(stringLiteral: "\(Money.format(amount)) \(label) eklendi."))
